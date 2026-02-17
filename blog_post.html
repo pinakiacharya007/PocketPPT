@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ blog.title }} - PocketPPT Blog</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="noise"></div>
+    <div class="gradient-bg">
+        <div class="gradient-1"></div>
+        <div class="gradient-2"></div>
+        <div class="gradient-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar glass-effect">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='images/PPPT logo.png') }}" alt="PocketPPT Logo" class="logo-image neon-icon">
+                    <span class="logo-text">Pocket<span class="neon-text">PPT</span></span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="{{ url_for('index') }}#home" class="nav-link">Home</a>
+                    <a href="{{ url_for('index') }}#features" class="nav-link">Features</a>
+                    <a href="{{ url_for('index') }}#blogs" class="nav-link active">Blogs</a>
+                    <a href="{{ url_for('index') }}#reviews" class="nav-link">Reviews</a>
+                    <a href="{{ url_for('index') }}#contact" class="nav-link">Contact</a>
+                </div>
+
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Blog Post Content -->
+        <article class="blog-post">
+            <div class="blog-post-header">
+                <div class="blog-post-category">{{ blog.category }}</div>
+                <h1 class="blog-post-title">{{ blog.title }}</h1>
+                
+                <div class="blog-post-meta">
+                    <div class="blog-post-author">
+                        <div class="author-info">
+                            <span class="author-name">{{ blog.author.name }}</span>
+                            <span class="author-bio">{{ blog.author.bio }}</span>
+                        </div>
+                    </div>
+                    <div class="blog-post-dates">
+                        <span><i class="far fa-calendar"></i> {{ blog.date }}</span>
+                        <span><i class="far fa-clock"></i> {{ blog.read_time }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-post-content glass-effect">
+                {{ blog.content|safe }}
+            </div>
+
+            <div class="blog-post-footer">
+                <div class="blog-post-share">
+                    <h3>Share this article</h3>
+                    <div class="share-buttons">
+                        <a href="https://twitter.com/intent/tweet?text={{ blog.title }}&url={{ request.url }}" target="_blank" class="share-btn twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.url }}" target="_blank" class="share-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ request.url }}&title={{ blog.title }}" target="_blank" class="share-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://api.whatsapp.com/send?text={{ blog.title }}%20{{ request.url }}" target="_blank" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="blog-post-cta">
+                    <h3>Ready to create your own stunning presentation?</h3>
+                    <button id="orderBtn" class="btn-primary pulse-animation">
+                        <i class="fas fa-magic"></i>
+                        Order Your PPT Now
+                    </button>
+                </div>
+
+                <div class="blog-post-nav">
+                    <a href="{{ url_for('index') }}#blogs" class="back-to-blogs">
+                        <i class="fas fa-arrow-left"></i> Back to Blogs
+                    </a>
+                </div>
+            </div>
+        </article>
+
+        <!-- Order Modal (same as before) -->
+        <div id="orderModal" class="modal">
+            <div class="modal-content glass-effect">
+                <div class="modal-header">
+                    <h2>Create Your Presentation</h2>
+                    <span class="close-modal">&times;</span>
+                </div>
+
+                <form id="pptOrderForm" class="order-form">
+                    <div class="form-section">
+                        <h3><i class="fas fa-user-circle"></i> Personal Details</h3>
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required placeholder="John Doe">
+                                <i class="fas fa-user input-icon"></i>
+                            </div>
+                            <div class="input-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210">
+                                <i class="fas fa-phone input-icon"></i>
+                            </div>
+                            <div class="input-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required placeholder="john@example.com">
+                                <i class="fas fa-envelope input-icon"></i>
+                            </div>
+                            <div class="input-group">
+                                <label for="university">University/Institution</label>
+                                <input type="text" id="university" name="university" placeholder="Your University">
+                                <i class="fas fa-university input-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-file-powerpoint"></i> Presentation Details</h3>
+                        <div class="form-grid">
+                            <div class="input-group full-width">
+                                <label for="title">Presentation Topic/Title *</label>
+                                <input type="text" id="title" name="title" required placeholder="e.g., Artificial Intelligence in Healthcare">
+                                <i class="fas fa-heading input-icon"></i>
+                            </div>
+                            <div class="input-group">
+                                <label for="slides">Number of Slides *</label>
+                                <input type="number" id="slides" name="slides" min="1" max="100" required placeholder="10">
+                                <i class="fas fa-calculator input-icon"></i>
+                            </div>
+                            <div class="input-group">
+                                <label for="deadline">Deadline Date *</label>
+                                <input type="date" id="deadline" name="deadline" required>
+                                <i class="fas fa-calendar input-icon"></i>
+                            </div>
+                            <div class="input-group">
+                                <label for="design_style">Design Style</label>
+                                <select id="design_style" name="design_style">
+                                    <option value="professional">Professional & Corporate</option>
+                                    <option value="creative">Creative & Modern</option>
+                                    <option value="minimal">Minimal & Clean</option>
+                                    <option value="academic">Academic & Formal</option>
+                                    <option value="infographic">Infographic Style</option>
+                                </select>
+                                <i class="fas fa-palette input-icon"></i>
+                            </div>
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="instructions">Special Instructions</label>
+                            <textarea id="instructions" name="instructions" rows="4" placeholder="Any specific requirements, color preferences, or additional notes..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Order
+                        <div class="btn-loader"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer glass-effect">
+            <p>&copy; 2026 PocketPPT. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

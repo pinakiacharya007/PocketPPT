@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - PocketPPT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="noise"></div>
+    <div class="gradient-bg">
+        <div class="gradient-1"></div>
+        <div class="gradient-2"></div>
+        <div class="gradient-3"></div>
+    </div>
+
+    <div class="container">
+        <nav class="navbar glass-effect">
+            <div class="nav-content">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='images/PPPT logo.png') }}" alt="PocketPPT Logo" class="logo-image neon-icon">
+                    <span class="logo-text">Pocket<span class="neon-text">PPT</span></span>
+                </div>
+                <div class="nav-links">
+                    <a href="{{ url_for('index') }}#home" class="nav-link">Home</a>
+                    <a href="{{ url_for('index') }}#features" class="nav-link">Features</a>
+                    <a href="{{ url_for('index') }}#blogs" class="nav-link">Blogs</a>
+                    <a href="{{ url_for('index') }}#reviews" class="nav-link">Reviews</a>
+                    <a href="{{ url_for('index') }}#contact" class="nav-link">Contact</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="error-page">
+            <h1 class="error-code">404</h1>
+            <h2 class="error-title">Page Not Found</h2>
+            <p class="error-message">The page you're looking for doesn't exist or has been moved.</p>
+            <a href="{{ url_for('index') }}" class="btn-primary">
+                <i class="fas fa-home"></i>
+                Back to Home
+            </a>
+        </div>
+    </div>
+
+    <style>
+        .error-page {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .error-code {
+            font-size: 8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00f2fe, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(0,242,254,0.3);
+        }
+        
+        .error-title {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .error-message {
+            color: #b8b8b8;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+        
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 6rem;
+            }
+            .error-title {
+                font-size: 1.5rem;
+            }
+            .error-message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</body>
+</html>
